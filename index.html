@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Atendimento</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#d6127d,#ff4da6);
+display:flex;
+align-items:center;
+justify-content:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* S FLUTUANDO */
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+overflow:hidden;
+z-index:0;
+}
+
+.background span{
+position:absolute;
+color:white;
+font-weight:bold;
+opacity:0.25;
+animation:float 20s linear infinite;
+}
+
+.background span:nth-child(1){left:10%;font-size:40px;animation-duration:18s}
+.background span:nth-child(2){left:20%;font-size:50px;animation-duration:22s}
+.background span:nth-child(3){left:30%;font-size:35px;animation-duration:17s}
+.background span:nth-child(4){left:40%;font-size:60px;animation-duration:25s}
+.background span:nth-child(5){left:50%;font-size:45px;animation-duration:20s}
+.background span:nth-child(6){left:60%;font-size:55px;animation-duration:19s}
+.background span:nth-child(7){left:70%;font-size:40px;animation-duration:23s}
+.background span:nth-child(8){left:80%;font-size:50px;animation-duration:21s}
+.background span:nth-child(9){left:90%;font-size:35px;animation-duration:18s}
+
+@keyframes float{
+0%{top:110%}
+100%{top:-10%}
+}
+
+/* CARD */
+
+.container{
+background:white;
+width:92%;
+max-width:420px;
+padding:35px;
+border-radius:16px;
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+.header{
+font-size:26px;
+font-weight:bold;
+color:#333;
+margin-bottom:10px;
+}
+
+.status{
+color:#28a745;
+font-weight:bold;
+margin-bottom:10px;
+font-size:16px;
+}
+
+.counter{
+font-size:15px;
+color:#444;
+margin-bottom:20px;
+}
+
+.text{
+font-size:17px;
+color:#444;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+.benefits{
+text-align:left;
+margin-bottom:25px;
+}
+
+.benefits div{
+margin:8px 0;
+font-size:16px;
+color:#333;
+}
+
+.button{
+background:#e6007e;
+border:none;
+color:white;
+padding:18px;
+font-size:19px;
+width:100%;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+box-shadow:0 8px 16px rgba(0,0,0,0.25);
+}
+
+.button:hover{
+transform:scale(1.05);
+}
+
+.secure{
+margin-top:20px;
+font-size:13px;
+color:#777;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="background">
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+<span>S</span>
+</div>
+
+<div class="container">
+
+<div class="header">
+Central de Atendimento
+</div>
+
+<div class="status">
+🟢 Atendentes disponíveis agora
+</div>
+
+<div class="counter" id="contador">
+👥 17 pessoas sendo atendidas agora
+</div>
+
+<div class="text">
+Nosso sistema identificou que você pode receber atendimento prioritário.  
+Clique abaixo para falar com um atendente e verificar suas informações.
+</div>
+
+<div class="benefits">
+<div>✅ Atendimento rápido</div>
+<div>✅ Verificação segura de dados</div>
+<div>✅ Suporte imediato</div>
+<div>✅ WhastApp</div>
+</div>
+
+<button class="button" onclick="abrirAtendimento()">
+💬 Iniciar Atendimento Agora
+</button>
+
+<div class="secure">
+🔒 Conexão segura • Atendimento oficial
+</div>
+
+</div>
+
+<script>
+
+const LINK_TYPEBOT = " https://kleespiesperkoski59-hue.github.io/Atendimento/";
+
+function abrirAtendimento(){
+window.location.href = LINK_TYPEBOT;
+}
+
+/* CONTADOR DINÂMICO */
+
+function atualizarContador(){
+let numero = Math.floor(Math.random() * 8) + 15;
+document.getElementById("contador").innerText =
+"👥 " + numero + " pessoas sendo atendidas agora";
+}
+
+setInterval(atualizarContador, 5000);
+
+</script>
+
+</body>
+</html>
